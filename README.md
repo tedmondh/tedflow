@@ -82,6 +82,15 @@ claude mcp add --transport sse linear https://mcp.linear.app/sse
 
 Then authenticate through Claude Code's MCP flow.
 
+Codex users who want Linear MCP can configure it with:
+
+```bash
+codex mcp add linear --url https://mcp.linear.app/sse
+codex mcp login linear
+```
+
+If your Codex environment provides a Linear connector or plugin, you can use that instead. If no Linear integration is available, `tedflow-create-plan` will ask you to paste the ticket details manually.
+
 ## Repository Structure
 
 ```text

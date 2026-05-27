@@ -19,10 +19,21 @@ Then wait for the user's response before researching.
 If the user is in Claude Code and wants MCP setup instructions, provide:
 
 ```bash
-claude mcp add --transport sse linear https://mcp.linear.app/sse
+claude mcp add --transport http linear https://mcp.linear.app/mcp
 ```
 
 Then tell them to authenticate through Claude Code's MCP flow.
+
+## Codex MCP Setup
+
+If the user is in Codex and wants MCP setup instructions, provide:
+
+```bash
+codex mcp add linear --url https://mcp.linear.app/mcp
+codex mcp login linear
+```
+
+Then tell them to complete the OAuth flow. If their Codex environment provides a Linear connector or plugin, they can use that instead.
 
 ## Context to Request
 
