@@ -1,6 +1,6 @@
 ---
 name: tedflow-create-plan
-description: Create implementation plans for coding tasks through codebase research, clarification questions, phased scope, and verification criteria. Use when the user asks to create a plan, plan a feature, make an implementation plan, prepare coding work, write a technical plan, break down a task into phases, or convert a Linear ticket into a plan.
+description: Create implementation plans for coding tasks through codebase research, clarification questions, phased scope, and verification criteria. Use when the user asks to create or write a plan, plan a feature, break a task into phases, or convert a Linear ticket into a plan.
 ---
 
 # Workflow Create Plan

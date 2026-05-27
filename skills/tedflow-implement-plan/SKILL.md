@@ -1,6 +1,6 @@
 ---
 name: tedflow-implement-plan
-description: Implement an approved coding plan phase by phase with automated verification, plan checkbox updates, and manual testing checkpoints. Use when the user asks to implement a plan, execute a plan file, continue implementation, resume work from a plan, complete the next phase, or work through a plan from the plans/ directory.
+description: Implement an approved coding plan phase by phase with automated verification, plan checkbox updates, and manual testing checkpoints. Use when the user asks to implement or execute a plan, resume implementation, or complete the next phase.
 ---
 
 # Workflow Implement Plan

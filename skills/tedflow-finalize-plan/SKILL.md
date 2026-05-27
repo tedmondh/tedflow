@@ -1,6 +1,6 @@
 ---
 name: tedflow-finalize-plan
-description: Finalize and archive a completed coding plan by adding completion status, condensing verbose instructions, preserving decisions, and writing an implementation summary. Use when validation has passed or the user asks to finalize a plan, archive a completed plan, mark a plan complete, clean up a plan after implementation, or turn an implementation plan into a historical record.
+description: Finalize and archive a completed coding plan by adding completion status, condensing instructions, preserving decisions, and writing an implementation summary. Use when validation has passed or the user asks to finalize, archive, or mark a plan complete.
 ---
 
 # Workflow Finalize Plan
