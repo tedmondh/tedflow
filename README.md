@@ -24,7 +24,7 @@ The `skills` CLI handles agent-specific install locations for project or global 
 
 ### `tedflow-create-plan`
 
-Creates detailed implementation plans through codebase research, clarification questions, phased scope, and verification criteria.
+Creates right-sized implementation plans through codebase research, clarification questions, phased scope, and verification criteria.
 
 Example:
 
@@ -50,7 +50,7 @@ Use tedflow-implement-plan with plans/2026-05-14-feature.md.
 
 ### `tedflow-validate-plan`
 
-Validates completed work against a plan by comparing plan phases, changed files, tests, and success criteria.
+Validates completed work against a plan through concise evidence review of plan phases, changed files, tests, and acceptance criteria.
 
 Example:
 
@@ -60,7 +60,7 @@ Use tedflow-validate-plan on plans/2026-05-14-feature.md.
 
 ### `tedflow-finalize-plan`
 
-Archives a completed plan by adding completion status, condensing implementation instructions, and preserving the final implementation summary.
+Archives a completed plan by adding completion status, condensing implementation instructions, and preserving shipped work, decisions, and verification evidence.
 
 Example:
 
@@ -99,6 +99,7 @@ skills/
     SKILL.md
     references/
       linear.md
+      minimality-ladder.md
       plan-template.md
   tedflow-implement-plan/
     SKILL.md
@@ -115,6 +116,6 @@ skills/
 ## Design Philosophy
 
 - Iterative collaboration: work with users, not in isolation.
-- Thoroughness: read relevant context, verify assumptions, and cite concrete files.
+- Right-sized thoroughness: read relevant context, verify assumptions, cite concrete files, and avoid filler.
 - Clear verification: separate automated checks from manual acceptance criteria.
 - Adaptability: follow plan intent while adapting to code reality.

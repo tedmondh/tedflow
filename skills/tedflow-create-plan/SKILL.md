@@ -1,11 +1,11 @@
 ---
 name: tedflow-create-plan
-description: Create implementation plans for coding tasks through codebase research, clarification questions, phased scope, and verification criteria. Use when the user asks to create or write a plan, plan a feature, break a task into phases, or convert a Linear ticket into a plan.
+description: Create right-sized implementation plans for coding tasks through codebase research, clarification questions, phased scope, and verification criteria. Use when the user asks to create or write a plan, plan a feature, break a task into phases, or convert a Linear ticket into a plan.
 ---
 
 # Workflow Create Plan
 
-Use this skill to create a complete implementation plan. Do not implement code changes while using this skill.
+Use this skill to create a complete, right-sized implementation plan. Do not implement code changes while using this skill.
 
 ## Guardrails
 
@@ -14,6 +14,7 @@ Use this skill to create a complete implementation plan. Do not implement code c
 - Do not auto-approve the plan or continue into implementation.
 - Stop after presenting the plan for review.
 - The final plan must not contain unresolved open questions.
+- The final plan must not contain placeholder text or empty "not applicable" sections.
 
 ## Inputs
 
@@ -71,21 +72,61 @@ Track progress with the agent's native todo/plan mechanism. If none exists, main
 3. Research the codebase with `rg`, `fd`, `ast-grep`, file reads, and git commands as appropriate.
 4. Use native subagents only when available and allowed. Keep delegated research narrow, read-only, and focused on file:line findings.
 5. Verify delegated findings in the main context before using them in the plan.
-6. Cross-check requirements against actual code and identify assumptions, mismatches, edge cases, and scope boundaries.
-7. Present the current understanding and ask clarifying questions before writing the plan.
+6. For bug fixes, inspect the shared path and relevant callers before planning a local symptom fix.
+7. Cross-check requirements against actual code and identify assumptions, mismatches, edge cases, and scope boundaries.
+8. Present the current understanding and ask clarifying questions before writing the plan.
 
 If the user corrects your understanding, verify the correction against code or provided source material before proceeding.
 
+Ask clarifying questions only when the answer would materially change scope, architecture, acceptance criteria, or rollout. For low-risk wording or style choices, state a reasonable assumption in the plan and proceed.
+
+Examples:
+
+- Ask before planning vague requests such as "improve examples", "make it faster", or "make plans better".
+- Proceed with an assumption for bounded wording/style tasks when the affected files and desired outcome are clear.
+- Ask when the user names a product area, package, or UI surface that cannot be found from the current repo context.
+
 ## Planning Rules
 
+- Before finalizing phase shape, read `references/minimality-ladder.md` and apply it internally.
+- Default to the shortest plan that would let another coding agent implement safely.
+- Choose the plan size before writing:
+  - Small: one narrow change, one phase, about 20-60 lines.
+  - Medium: related changes across a few files or layers, two to three phases, about 60-120 lines.
+  - Large: cross-cutting work, migrations, risky behavior changes, or unclear rollout, three to five phases.
+- Use Large only when extra structure reduces implementation risk.
+- Omit optional sections unless they contain decisions, constraints, or verification steps the implementer will need.
+- Prefer reuse, deletion, standard library, native platform features, and already-installed dependencies over new code, new dependencies, or new artifacts.
 - Minimize phases. Each phase should be a meaningful, testable milestone.
 - Combine tightly coupled layers into one phase. For example, schema, models, store methods, service logic, API endpoints, and unit tests often belong in one backend phase.
 - Put unit tests in the same phase as the code they test.
 - Use a separate integration or E2E phase only when it spans multiple earlier phases.
 - Separate automated verification from manual verification.
-- Include explicit out-of-scope items to prevent scope creep.
+- Include explicit out-of-scope items only when scope creep is likely.
 - Include file paths and file:line references where they are known.
-- Make success criteria measurable and actionable.
+- Make acceptance criteria measurable and actionable.
+- For refactors or config/default changes, include behavior-preservation or default-behavior acceptance criteria.
+- Prefer concise bullets over explanatory paragraphs. Include code examples only when the exact shape is risky or non-obvious.
+
+For skill-package changes:
+
+- Avoid adding examples, references, scripts, or evaluation artifacts unless they directly support repeatable skill use.
+- When adding a reference file, state when the skill should read it.
+- When changing plan shape, checkbox semantics, or manual verification behavior, include downstream compatibility checks for implement, validate, and finalize workflows.
+
+Before writing the plan, internally check that:
+
+- The chosen size matches the task complexity.
+- The minimality ladder did not reveal a smaller safe approach.
+- Minimality did not remove required evidence, verification, safety handling, or explicit user requirements.
+- `Changes` contains concrete edits, not inspection-only work.
+- Acceptance criteria are measurable.
+- Automated verification items are literal runnable commands.
+- The plan contains no placeholders, filler, or empty optional sections.
+
+Do not include this self-check as a section in the plan.
+
+If the safest result is no code change, write a short recommendation plan instead of forcing phases. Include the evidence, why no implementation is needed, and what new information would change that recommendation.
 
 ## Plan Template
 
