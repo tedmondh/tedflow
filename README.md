@@ -24,7 +24,7 @@ The `skills` CLI handles agent-specific install locations for project or global 
 
 ### `tedflow-create-plan`
 
-Creates right-sized implementation plans through codebase research, clarification questions, phased scope, and verification criteria.
+Creates right-sized implementation plans through codebase research, material clarification, phased scope, and verification criteria.
 
 Example:
 
@@ -50,7 +50,7 @@ Use tedflow-implement-plan with plans/2026-05-14-feature.md.
 
 ### `tedflow-validate-plan`
 
-Validates completed work against a plan through concise evidence review of plan phases, changed files, tests, and acceptance criteria.
+Validates completed work against a plan through concise evidence review of plan phases, changed files, tests, and acceptance criteria. Validation reports a verdict without editing or finalizing unless the request explicitly includes that action.
 
 Example:
 
@@ -60,7 +60,7 @@ Use tedflow-validate-plan on plans/2026-05-14-feature.md.
 
 ### `tedflow-finalize-plan`
 
-Archives a completed plan by adding completion status, condensing implementation instructions, and preserving shipped work, decisions, and verification evidence.
+When explicitly requested, archives a completed plan by adding completion status, condensing implementation instructions, and preserving shipped work, decisions, and verification evidence.
 
 Example:
 
@@ -74,22 +74,7 @@ Use tedflow-finalize-plan on plans/2026-05-14-feature.md.
 
 If Linear access is unavailable, the skill will ask you to paste the ticket title, description, and acceptance criteria manually.
 
-Claude Code users who want Linear MCP can configure it with:
-
-```bash
-claude mcp add --transport sse linear https://mcp.linear.app/sse
-```
-
-Then authenticate through Claude Code's MCP flow.
-
-Codex users who want Linear MCP can configure it with:
-
-```bash
-codex mcp add linear --url https://mcp.linear.app/sse
-codex mcp login linear
-```
-
-If your Codex environment provides a Linear connector or plugin, you can use that instead. If no Linear integration is available, `tedflow-create-plan` will ask you to paste the ticket details manually.
+Configure Linear access through the integration mechanism supported by the active agent environment. If no Linear integration is available, `tedflow-create-plan` asks for the ticket details manually.
 
 ## Repository Structure
 
@@ -97,17 +82,23 @@ If your Codex environment provides a Linear connector or plugin, you can use tha
 skills/
   tedflow-create-plan/
     SKILL.md
+    agents/openai.yaml
     references/
       linear.md
       minimality-ladder.md
       plan-template.md
   tedflow-implement-plan/
     SKILL.md
+    agents/openai.yaml
   tedflow-validate-plan/
     SKILL.md
+    agents/openai.yaml
   tedflow-finalize-plan/
     SKILL.md
+    agents/openai.yaml
 ```
+
+The `SKILL.md` files and their referenced resources are the portable Agent Skills content. Each `agents/openai.yaml` file supplies optional OpenAI interface metadata; other Agent Skills clients can ignore it.
 
 ## File Conventions
 
@@ -119,3 +110,4 @@ skills/
 - Right-sized thoroughness: read relevant context, verify assumptions, cite concrete files, and avoid filler.
 - Clear verification: separate automated checks from manual acceptance criteria.
 - Adaptability: follow plan intent while adapting to code reality.
+- Explicit boundaries: distinguish planning, implementation, validation, and archival authorization.

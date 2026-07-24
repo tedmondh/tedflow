@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tedflow Create Plan"
+  short_description: "Research and write a right-sized coding plan"
+  default_prompt: "Use $tedflow-create-plan to research this coding task and write a right-sized implementation plan."

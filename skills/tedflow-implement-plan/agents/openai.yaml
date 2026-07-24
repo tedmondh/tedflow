@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tedflow Implement Plan"
+  short_description: "Execute an approved coding plan with verification"
+  default_prompt: "Use $tedflow-implement-plan to execute the approved plan phase by phase and verify the work."

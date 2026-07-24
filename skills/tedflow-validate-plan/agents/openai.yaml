@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tedflow Validate Plan"
+  short_description: "Audit plan implementation and verification evidence"
+  default_prompt: "Use $tedflow-validate-plan to audit this implementation against its approved plan."

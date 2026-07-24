@@ -1,53 +1,43 @@
 ---
 name: tedflow-finalize-plan
-description: Finalize and archive a completed coding plan into a concise historical record with status, shipped work, key files, decisions, verification evidence, and remaining follow-ups. Use when validation has passed or the user asks to finalize, archive, or mark a plan complete.
+description: Archive a completed coding plan as a concise historical record of shipped work, key files, decisions, verification evidence, and unresolved follow-ups. Use only when the user asks to finalize, archive, or mark a plan complete after implementation. Do not use merely because validation passed.
 ---
 
-# Workflow Finalize Plan
+# Finalize Plan
 
-Use this skill to turn a completed implementation plan into a concise historical record.
+## Scope
 
-## Inputs
+- Edit only the plan being archived. Do not change implementation code.
+- Inspect current code, git evidence, and test results as needed to establish completion.
+- Do not mark the plan complete when required implementation or verification evidence is missing. Report the missing evidence instead.
 
-Treat the user's current request as the input. If it does not include a plan path, ask for one.
+## Confirm Completion
 
-Before finalizing, make sure the implementation is complete and automated verification has passed. If that is uncertain, use `tedflow-validate-plan` first or ask the user whether to validate.
+1. Resolve the plan path from the request or recent conversation context. Ask only when no likely plan is clear or multiple plans match.
+2. Read the plan completely and review available validation evidence, git changes, relevant files, and conversation context.
+3. If completion is uncertain, apply the `tedflow-validate-plan` workflow read-only before editing the plan.
+4. Continue only when implementation is complete, relevant automated checks pass or have explained irrelevant failures, and manual checks are confirmed, explicitly accepted as pending, or unnecessary.
 
-## Archive Rules
+## Archive the Plan
 
-- Preserve evidence, decisions, and gotchas that future maintainers need.
-- Remove implementation scaffolding, placeholders, code examples, and step-by-step instructions that are now represented in code.
-- Keep the archived plan short by default. Expand only for migrations, risky decisions, manual verification evidence, or unresolved follow-ups.
-- Do not mark manual verification complete unless the user explicitly confirmed it.
-- Keep file paths and command results concrete enough that someone can audit what shipped later.
-
-## Process
-
-1. Read the plan completely.
-2. Review validation evidence, git diff, changed files, and conversation context for what actually shipped.
-3. Identify completed phases, implemented files, key decisions, gotchas, verification evidence, and unresolved follow-ups.
-4. Add a status block at the top of the plan, after YAML frontmatter if present:
+1. Add or update this block after YAML frontmatter, using the current date:
 
 ```markdown
 > **Status:** Completed
 > **Completed:** YYYY-MM-DD
-> **Summary:** [One sentence describing what was accomplished]
+> **Summary:** [One sentence describing the shipped outcome]
 ```
 
-Use the current date for `Completed`.
-
-5. Condense each phase to what changed and whether it was verified.
-6. Remove code examples and step-by-step "what to write" guidance now that the code exists.
-7. Preserve:
+2. Condense each phase to shipped behavior and verification status.
+3. Remove placeholders, implementation scaffolding, code examples, and step-by-step instructions now represented in the code.
+4. Preserve only evidence future maintainers may need:
    - Phase names and concise shipped-work summaries.
-   - File paths that were created or modified.
-   - Key architectural decisions and why they were made.
-   - Important gotchas or future maintenance notes.
-   - Acceptance or success criteria, marked complete where appropriate.
-   - Automated verification commands and results.
-   - Manual verification items only when the user explicitly confirmed them.
-   - Unresolved follow-ups, only when real work remains.
-8. Add or update an implementation summary at the end:
+   - Created or modified file paths.
+   - Material decisions, rationale, gotchas, and maintenance notes.
+   - Completed acceptance criteria and automated commands with results.
+   - Human verification only when confirmed; otherwise record it as accepted pending.
+   - Real unresolved follow-ups.
+5. Add or update this summary, omitting empty optional sections:
 
 ```markdown
 ---
@@ -56,7 +46,7 @@ Use the current date for `Completed`.
 
 ### What Was Built
 
-- [Component/feature]: [brief description]
+- [Component or behavior]: [concise shipped outcome]
 
 ### Key Files
 
@@ -64,47 +54,19 @@ Use the current date for `Completed`.
 
 ### Decisions and Notes
 
-- [Decision]: [brief rationale]
+- [Decision or gotcha]: [brief rationale or maintenance note]
 
 ### Verification
 
-- [Tests/checks that passed]
+- `[command]` - [result]
 
 ### Follow-ups
 
-- [Only unresolved follow-up items, or omit this section.]
+- [Only unresolved work]
 ```
 
-Omit `Decisions and Notes` or `Follow-ups` when empty.
+Keep the archive concise by default. Expand only for migrations, risky decisions, material manual evidence, or unresolved work.
 
-## Cleanup Guidance
+## Complete
 
-Before:
-
-```markdown
-Create the endpoint with the following code:
-[large code example]
-```
-
-After:
-
-```markdown
-Added the endpoint for [behavior].
-
-**Files:** `path/to/endpoint.ts`
-**Notes:** Follows the existing router pattern.
-```
-
-## Completion
-
-After updating the plan, report:
-
-```markdown
-Plan finalized: [plan path]
-
-Changes made:
-- Added completion status with today's date.
-- Condensed implementation instructions into shipped-work summaries.
-- Preserved shipped files, decisions, and verification evidence.
-- Removed obsolete code examples and step-by-step guidance.
-```
+Report the finalized plan path, the archived outcome, verification status, and any follow-up that remains. Do not make further code changes.
