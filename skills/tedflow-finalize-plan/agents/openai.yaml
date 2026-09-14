@@ -1,4 +1,4 @@
 interface:
   display_name: "Tedflow Finalize Plan"
-  short_description: "Archive a completed coding plan as shipped history"
+  short_description: "Archive completed plan outcomes and verification"
   default_prompt: "Use $tedflow-finalize-plan to archive this completed plan as a concise historical record."

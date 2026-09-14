@@ -13,9 +13,9 @@ Tedflow is an Agent Skills package that provides structured workflows for code e
 
 ## Skills
 
-- `tedflow-create-plan` - Researches requirements, asks clarifying questions, and writes plans to `plans/YYYY-MM-DD-description.md`.
-- `tedflow-implement-plan` - Executes approved plans phase by phase with automated verification.
-- `tedflow-validate-plan` - Validates implementation against plan specifications and success criteria.
+- `tedflow-create-plan` - Writes developer-readable, implementation-ready plans to `plans/YYYY-MM-DD-description.md`, with detail proportional to the work.
+- `tedflow-implement-plan` - Executes the requested phases of an approved plan, removes unnecessary code while preserving required behavior, and verifies results.
+- `tedflow-validate-plan` - Checks implementation and verification evidence against the plan and identifies further opportunities to remove code; reports without editing unless asked.
 - `tedflow-finalize-plan` - Archives completed plans with completion status, concise summaries, and implementation notes.
 
 ## Search Tools
@@ -38,3 +38,5 @@ name: workflow-example
 description: What this skill does and when to use it.
 ---
 ```
+
+When changing a skill or plan format, keep its frontmatter, `agents/openai.yaml`, and affected planning, implementation, validation, and finalization workflows consistent. Keep detailed workflow instructions in the skills rather than duplicating them here.

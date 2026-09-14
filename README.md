@@ -22,47 +22,33 @@ The `skills` CLI handles agent-specific install locations for project or global 
 
 ## Skills
 
-### `tedflow-create-plan`
+### [tedflow-create-plan](skills/tedflow-create-plan/SKILL.md)
 
-Creates right-sized implementation plans through codebase research, material clarification, phased scope, and verification criteria.
-
-Example:
+Writes developer-readable plans grounded in the codebase, with enough detail for another agent to implement. Plan length follows the complexity of the work, with no word limit. Plans identify opportunities to remove unnecessary code while preserving required behavior and are saved to `plans/YYYY-MM-DD-description.md`.
 
 ```text
 Use tedflow-create-plan to plan ADP-123.
 ```
 
-Output:
+### [tedflow-implement-plan](skills/tedflow-implement-plan/SKILL.md)
+
+Executes the approved plan, or just the requested phase, with behavior-preserving code simplification and verification. Updates progress from evidence and pauses for human checks when needed.
 
 ```text
-plans/YYYY-MM-DD-description.md
+Use tedflow-implement-plan to implement plans/2026-05-14-feature.md.
 ```
 
-### `tedflow-implement-plan`
+### [tedflow-validate-plan](skills/tedflow-validate-plan/SKILL.md)
 
-Executes an approved plan phase by phase with automated verification and manual testing checkpoints.
-
-Example:
-
-```text
-Use tedflow-implement-plan with plans/2026-05-14-feature.md.
-```
-
-### `tedflow-validate-plan`
-
-Validates completed work against a plan through concise evidence review of plan phases, changed files, tests, and acceptance criteria. Validation reports a verdict without editing or finalizing unless the request explicitly includes that action.
-
-Example:
+Checks the implementation against the plan, reports verification evidence and issues, and looks for additional code that can be removed safely. Reports without editing or finalizing unless explicitly asked.
 
 ```text
 Use tedflow-validate-plan on plans/2026-05-14-feature.md.
 ```
 
-### `tedflow-finalize-plan`
+### [tedflow-finalize-plan](skills/tedflow-finalize-plan/SKILL.md)
 
-When explicitly requested, archives a completed plan by adding completion status, condensing implementation instructions, and preserving shipped work, decisions, and verification evidence.
-
-Example:
+When explicitly requested, condenses a completed plan into a record of delivered behavior, key files, decisions, verification, and unresolved follow-ups. Edits only the plan.
 
 ```text
 Use tedflow-finalize-plan on plans/2026-05-14-feature.md.
@@ -72,42 +58,4 @@ Use tedflow-finalize-plan on plans/2026-05-14-feature.md.
 
 `tedflow-create-plan` can use Linear ticket IDs such as `ADP-123` when the active agent has a Linear MCP server, connector, plugin, or similar integration available.
 
-If Linear access is unavailable, the skill will ask you to paste the ticket title, description, and acceptance criteria manually.
-
-Configure Linear access through the integration mechanism supported by the active agent environment. If no Linear integration is available, `tedflow-create-plan` asks for the ticket details manually.
-
-## Repository Structure
-
-```text
-skills/
-  tedflow-create-plan/
-    SKILL.md
-    agents/openai.yaml
-    references/
-      linear.md
-      minimality-ladder.md
-      plan-template.md
-  tedflow-implement-plan/
-    SKILL.md
-    agents/openai.yaml
-  tedflow-validate-plan/
-    SKILL.md
-    agents/openai.yaml
-  tedflow-finalize-plan/
-    SKILL.md
-    agents/openai.yaml
-```
-
-The `SKILL.md` files and their referenced resources are the portable Agent Skills content. Each `agents/openai.yaml` file supplies optional OpenAI interface metadata; other Agent Skills clients can ignore it.
-
-## File Conventions
-
-- Plans: `plans/YYYY-MM-DD-description.md`
-
-## Design Philosophy
-
-- Iterative collaboration: work with users, not in isolation.
-- Right-sized thoroughness: read relevant context, verify assumptions, cite concrete files, and avoid filler.
-- Clear verification: separate automated checks from manual acceptance criteria.
-- Adaptability: follow plan intent while adapting to code reality.
-- Explicit boundaries: distinguish planning, implementation, validation, and archival authorization.
+If access is unavailable, paste the ticket title, description, and acceptance criteria, or connect a Linear integration through your agent and retry. You can also plan a task directly from a description without Linear.

@@ -1,4 +1,4 @@
 interface:
   display_name: "Tedflow Validate Plan"
-  short_description: "Audit plan implementation and verification evidence"
-  default_prompt: "Use $tedflow-validate-plan to audit this implementation against its approved plan."
+  short_description: "Verify plan outcomes and find code removal opportunities"
+  default_prompt: "Use $tedflow-validate-plan to audit this implementation against its approved plan and identify further code that could be removed while preserving required behavior, without editing files."

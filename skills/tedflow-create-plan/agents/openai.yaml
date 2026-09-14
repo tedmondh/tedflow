@@ -1,4 +1,4 @@
 interface:
   display_name: "Tedflow Create Plan"
-  short_description: "Research and write a right-sized coding plan"
-  default_prompt: "Use $tedflow-create-plan to research this coding task and write a right-sized implementation plan."
+  short_description: "Write readable, implementation-ready coding plans"
+  default_prompt: "Use $tedflow-create-plan to write a developer-readable plan with enough detail for another agent to implement, minimizing unnecessary code while preserving required behavior."

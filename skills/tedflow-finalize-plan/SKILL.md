@@ -1,6 +1,6 @@
 ---
 name: tedflow-finalize-plan
-description: Archive a completed coding plan as a concise historical record of shipped work, key files, decisions, verification evidence, and unresolved follow-ups. Use only when the user asks to finalize, archive, or mark a plan complete after implementation. Do not use merely because validation passed.
+description: Condense a completed coding plan into a historical record of outcomes, decisions, verification, and follow-ups. Use only when asked to finalize, archive, or mark the plan complete.
 ---
 
 # Finalize Plan
@@ -13,9 +13,9 @@ description: Archive a completed coding plan as a concise historical record of s
 
 ## Confirm Completion
 
-1. Resolve the plan path from the request or recent conversation context. Ask only when no likely plan is clear or multiple plans match.
-2. Read the plan completely and review available validation evidence, git changes, relevant files, and conversation context.
-3. If completion is uncertain, apply the `tedflow-validate-plan` workflow read-only before editing the plan.
+1. Resolve the plan from the request or conversation context; ask only if the target is unclear.
+2. Read the plan and review validation evidence against current code and git changes. Reuse checks that still apply; do not rerun validation solely to archive unchanged work.
+3. If completion is uncertain, use `tedflow-validate-plan` when available, or verify the missing criteria read-only before editing the plan.
 4. Continue only when implementation is complete, relevant automated checks pass or have explained irrelevant failures, and manual checks are confirmed, explicitly accepted as pending, or unnecessary.
 
 ## Archive the Plan
@@ -28,29 +28,23 @@ description: Archive a completed coding plan as a concise historical record of s
 > **Summary:** [One sentence describing the shipped outcome]
 ```
 
-2. Condense each phase to shipped behavior and verification status.
+2. Condense each phase to delivered behavior, including material code removal, and verification status.
 3. Remove placeholders, implementation scaffolding, code examples, and step-by-step instructions now represented in the code.
-4. Preserve only evidence future maintainers may need:
-   - Phase names and concise shipped-work summaries.
-   - Created or modified file paths.
-   - Material decisions, rationale, gotchas, and maintenance notes.
-   - Completed acceptance criteria and automated commands with results.
-   - Human verification only when confirmed; otherwise record it as accepted pending.
-   - Real unresolved follow-ups.
-5. Add or update this summary, omitting empty optional sections:
+4. Preserve completed acceptance criteria and record human checks as confirmed or explicitly accepted pending. Retain real unresolved follow-ups, including useful removal opportunities from validation, without performing them during archival.
+5. Add or update this summary, omitting empty sections and consolidating evidence already retained in phases instead of repeating it:
 
 ```markdown
 ---
 
 ## Implementation Summary
 
-### What Was Built
+### Outcome
 
 - [Component or behavior]: [concise shipped outcome]
 
 ### Key Files
 
-- `path/to/file.ext` - [purpose]
+- `path/to/file.ext` - [Created, changed, or removed; purpose]
 
 ### Decisions and Notes
 
